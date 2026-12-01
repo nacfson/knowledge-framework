@@ -125,6 +125,10 @@ Install in three profiles, point them at one `KBF_HOME`, and they read the same 
 
 `manifests/*.json` and `overlays/*/` are gitignored on purpose: a manifest names your repositories and a notebook id, and an overlay carries one project's architecture. Copy `examples/manifest.example.json` and `templates/ARCHITECTURE_STANDARD.template.md` to start; your copies stay local.
 
+## Install note
+
+A community-source install runs a security scan. Two findings are expected and permanent: `adapters.py` calls `subprocess.run` to reach `go list` and the tree-sitter extractor. Install with `--force` after reading that line, or configure `plugins.scan_on_install`.
+
 ## Layout
 
 ```
