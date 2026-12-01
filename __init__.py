@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -22,24 +23,30 @@ def _core():
     return mod
 
 
+def _home() -> Path:
+    return Path(os.environ.get("KBF_HOME") or Path.home() / ".hermes" / "kbf")
+
+
 def _manifest(name: str) -> Path:
     p = Path(name).expanduser()
     if p.exists():
         return p
-    for cand in (_HERE / "manifests" / f"{name}.json", _HERE / "manifests" / name):
+    for cand in (_home() / "manifests" / f"{name}.json", _home() / "manifests" / name,
+                 _HERE / "manifests" / f"{name}.json", _HERE / "manifests" / name):
         if cand.exists():
             return cand
     raise FileNotFoundError(f"no manifest {name!r} in {_HERE / 'manifests'}")
 
 
 def _projects() -> list[str]:
-    d = _HERE / "manifests"
+    d = _home() / "manifests"
     return sorted(p.stem for p in d.glob("*.json")) if d.is_dir() else []
 
 
 def kbf_projects(args: dict, **_):
     core = _core()
-    return json.dumps(core.projects(str(_HERE / "manifests")), indent=1)
+    base = core.MANIFESTS if os.path.isdir(core.MANIFESTS) else str(_HERE / "manifests")
+    return json.dumps(core.projects(base), indent=1)
 
 
 def kbf_scan(args: dict, **_):

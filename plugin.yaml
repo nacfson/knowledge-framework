@@ -1,5 +1,5 @@
 name: knowledge-framework
-version: "0.3.0"
+version: "0.4.0"
 manifest_version: 2
 description: Build a repeatable, verifiable project knowledge base — import graph (Go/Python/TS/JS), Obsidian-style force graph, NotebookLM sync and drift verify — driven by one manifest per project.
 author: ninux

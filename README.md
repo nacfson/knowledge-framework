@@ -110,6 +110,17 @@ Gates passed: `hermes plugins validate .` → `Validation passed` (security scan
 
 `out/<project>/graph.html` is a single self-contained file: canvas force layout, no CDN, no build step. Node radius ∝ fan-in, colour = unit, red dashed edges = SCC cycles, hover = neighbourhood + counts, drag pins, wheel zooms, `double-click` a node isolates its neighbourhood, `double-click` background recentres, the box filters by path. Smoke-tested headlessly (30 frames + drag/zoom/filter/pin sequences, positions finite) on both pilots.
 
+## State location
+
+One machine-wide root, shared by every profile that installs the plugin:
+
+| Env | Default | Holds |
+| :--- | :--- | :--- |
+| `KBF_HOME` | `~/.hermes/kbf` | `manifests/`, `overlays/`, `out/` |
+| `KBF_OUT` | `$KBF_HOME/out` | generated graph, vault, bundles |
+
+Install in three profiles, point them at one `KBF_HOME`, and they read the same manifests and the same cache instead of forking a copy each.
+
 ## What is *not* in this repo
 
 `manifests/*.json` and `overlays/*/` are gitignored on purpose: a manifest names your repositories and a notebook id, and an overlay carries one project's architecture. Copy `examples/manifest.example.json` and `templates/ARCHITECTURE_STANDARD.template.md` to start; your copies stay local.

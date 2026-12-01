@@ -802,7 +802,11 @@ def render_html(data, outdir, title=None):
 # ---------------------------------------------------------------- plan / budget
 LIMITS = {"words_per_source": 500_000, "bytes_per_source": 1_000_000, "sources": 50}
 FW = os.path.dirname(os.path.abspath(__file__))
-OUT_ROOT = os.environ.get("KBF_OUT") or os.path.expanduser("~/.hermes/kbf/out")
+# One machine-wide state root, so N profiles can share manifests/overlays/out.
+KBF_HOME = os.environ.get("KBF_HOME") or os.path.expanduser("~/.hermes/kbf")
+MANIFESTS = os.path.join(KBF_HOME, "manifests")
+OVERLAYS = os.path.join(KBF_HOME, "overlays")
+OUT_ROOT = os.environ.get("KBF_OUT") or os.path.join(KBF_HOME, "out")
 
 
 def outdir(project):
@@ -816,7 +820,8 @@ def resolve(root, pattern, project=None):
     if pattern == ":graph":
         return [os.path.join(outdir(project), "DEPENDENCY_GRAPH.md")]
     if pattern.startswith("@"):
-        return [os.path.join(FW, "overlays", project, pattern[1:])]
+        cand = os.path.join(OVERLAYS, project, pattern[1:])
+        return [cand] if os.path.exists(cand) else [os.path.join(FW, "overlays", project, pattern[1:])]
     p = os.path.join(root, pattern)
     if any(c in pattern for c in "*?["):
         return sorted(glob.glob(p, recursive=True))
@@ -964,8 +969,14 @@ def main():
     ap.add_argument("--node"), ap.add_argument("--target"), ap.add_argument("--unit")
     ap.add_argument("--depth", type=int, default=1)
     a = ap.parse_args()
+    if a.manifest and not os.path.exists(os.path.expanduser(a.manifest)):
+        for cand in (os.path.join(MANIFESTS, a.manifest + ".json"), os.path.join(MANIFESTS, a.manifest),
+                     os.path.join(FW, "manifests", a.manifest + ".json")):
+            if os.path.exists(cand):
+                a.manifest = cand
+                break
     if a.command == "projects":
-        print(json.dumps(projects(os.path.join(FW, "manifests")), indent=1))
+        print(json.dumps(projects(MANIFESTS if os.path.isdir(MANIFESTS) else os.path.join(FW, "manifests")), indent=1))
         return
     man = load_manifest(a.manifest)
     od = outdir(man["project"])
