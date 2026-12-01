@@ -1,0 +1,18 @@
+# Drop into .github/workflows of a target repo.
+# Keeps the dependency graph (and therefore the notebook) from going stale.
+name: knowledge-graph
+on:
+  push:
+    branches: [main]
+    paths: ["**/go.mod", "**/package.json", "**/pyproject.toml", "contracts/**", "ARCHITECTURE.md"]
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 kbf.py scan manifests/<project>.json
+      - run: python3 kbf.py plan manifests/<project>.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-graph
+          path: out/<project>/DEPENDENCY_GRAPH.md

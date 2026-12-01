@@ -1,0 +1,8 @@
+out/
+*.egg-info/
+node_modules/
+
+# project-specific data — never committed in a public clone
+manifests/*.json
+!manifests/.gitkeep
+overlays/*/

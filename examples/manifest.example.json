@@ -1,0 +1,17 @@
+{
+  "project": "example-service",
+  "title": "example-service",
+  "repo": "~/code/example-service",
+  "notebook": "",
+  "backend": "auto",
+  "granularity": "package",
+  "budget": { "sources": 50 },
+  "sources": [
+    { "path": ":graph", "tier": 1, "role": "generated facts", "display": "Codebase Dependency Graph (generated)" },
+    { "path": "@ARCHITECTURE_STANDARD.md", "tier": 1, "role": "normative standard", "display": "Architecture Standard v1" },
+    { "path": "ARCHITECTURE.md", "tier": 2, "role": "system topology", "display": "ARCHITECTURE.md" },
+    { "path": "README.md", "tier": 2, "role": "overview", "display": "README.md" },
+    { "path": "docs/*.md", "tier": 3, "role": "subsystem docs" },
+    { "path": "contracts/*.md", "tier": 3, "role": "contracts" }
+  ]
+}

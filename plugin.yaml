@@ -1,0 +1,20 @@
+name: knowledge-framework
+version: "0.3.0"
+manifest_version: 2
+description: Build a repeatable, verifiable project knowledge base — import graph (Go/Python/TS/JS), Obsidian-style force graph, NotebookLM sync and drift verify — driven by one manifest per project.
+author: ninux
+license: MIT
+requires_hermes: ">=0.21.5"
+tags: [knowledge, architecture, graph, visualization, notebooklm]
+provides_tools:
+  - kbf_projects
+  - kbf_scan
+  - kbf_graph
+  - kbf_vault
+  - kbf_query
+  - kbf_check
+  - kbf_plan
+  - kbf_verify
+  - kbf_sync
+provides_hooks: []
+requires_env: []
